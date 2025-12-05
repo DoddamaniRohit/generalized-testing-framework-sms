@@ -1,0 +1,17 @@
+# Katalon / IDE artifacts
+/.settings/
+/bin/
+/lib/
+/tmp/
+/.gradle/
+/.idea/
+.DS_Store
+*.log
+*.tmp
+
+# Reports
+/reports/
+/katalon-project/Reports/**/temp/**
+
+# Windows junk
+Thumbs.db

@@ -1,0 +1,37 @@
+name: Katalon Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  katalon-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Katalon tests
+        uses: katalon-studio/katalon-studio-github-action@v3
+        with:
+          version: '9.5.0'
+          projectPath: 'katalon-project/StudentManagement_Katalon.prj'
+          args: >
+            -noSplash
+            -runMode=console
+            -retry=0
+            -testSuitePath="Test Suites/TS_Regression"
+            -executionProfile="default"
+            -browserType="Chrome (headless)"
+        env:
+          KATALON_API_KEY: ${{ secrets.KATALON_API_KEY }}
+
+      - name: Upload Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: katalon-reports
+          path: katalon-project/Reports/
